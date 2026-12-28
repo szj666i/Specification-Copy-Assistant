@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>货源规格复制助手</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(241,245,252,.94));
+      color: #202b40;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.95);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .header-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #ff9b35 0%, #ff6b14 48%, #615cff 100%);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 12px;
+      box-shadow: 0 5px 14px rgba(255,106,0,.24), inset 0 1px 0 rgba(255,255,255,.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(255,255,255,.35);
+    }
+    .header-text h1 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .header-text p {
+      font-size: 11px;
+      color: #999;
+      margin-top: 2px;
+    }
+    .info-section {
+      margin-bottom: 12px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 12px;
+    }
+    .info-label {
+      color: #666;
+    }
+    .info-value {
+      color: #333;
+      font-weight: 500;
+    }
+    .info-value.active {
+      color: #52c41a;
+    }
+    .info-value.inactive {
+      color: #999;
+    }
+    .platform-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .platform-tag {
+      flex: 1;
+      text-align: center;
+      padding: 6px 4px;
+      font-size: 11px;
+      border-radius: 6px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.88);
+      color: #687386;
+    }
+    .platform-tag.supported {
+      background: rgba(255,126,35,.12);
+      border: 1px solid rgba(255,126,35,.18);
+      color: #e7650d;
+      font-weight: 500;
+    }
+    .tips {
+      background: #f7f8fa;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #666;
+      line-height: 1.6;
+    }
+    .tips strong {
+      color: #ff6a00;
+    }
+    .footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f0;
+      font-size: 10.5px;
+      color: #bbb;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon"><span>⌘</span></div>
+    <div class="header-text">
+      <h1>货源规格复制助手</h1>
+      <p>智能采集 · V1.0.0</p>
+    </div>
+  </div>
+
+  <div class="platform-tags">
+    <div class="platform-tag supported">1688</div>
+    <div class="platform-tag supported">拼多多</div>
+  </div>
+
+  <div class="info-section">
+    <div class="info-row">
+      <span class="info-label">当前页面</span>
+      <span class="info-value inactive" id="current-page">检测中...</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">浮窗状态</span>
+      <span class="info-value active">已启用</span>
+    </div>
+  </div>
+
+  <div class="tips">
+    <strong>使用方法：</strong><br>
+    1. 打开 1688 或拼多多商品详情页<br>
+    2. 点击选择商品规格（颜色/尺寸等）<br>
+    3. 页面右侧浮窗自动显示信息<br>
+    4. 点击「复制」按钮单项复制<br>
+    5. 或点击「一键复制全部」粘贴到Excel
+  </div>
+
+  <div class="footer">
+    仅在指定商品详情页显示
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

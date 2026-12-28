@@ -1,0 +1,638 @@
+/* 货源规格复制助手 V2.5 — macOS / iOS inspired glassmorphism
+   Scoped selectors reduce collisions with the host marketplace styles. */
+
+#sku-copier-panel,
+#sku-copier-panel *,
+#sku-copier-badge,
+#sku-copier-toast {
+  box-sizing: border-box;
+}
+
+#sku-copier-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 350px;
+  max-width: calc(100vw - 24px);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  color: #20242b;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(247, 249, 253, 0.76));
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  backdrop-filter: blur(28px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 54px rgba(26, 35, 52, 0.16),
+    0 4px 14px rgba(26, 35, 52, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  z-index: 2147483646;
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+/* Fallback for browsers that do not support backdrop-filter. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #sku-copier-panel {
+    background: rgba(250, 251, 253, 0.97);
+  }
+}
+
+#sku-copier-panel:hover {
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 24px 62px rgba(26, 35, 52, 0.19),
+    0 5px 16px rgba(26, 35, 52, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+#sku-copier-panel button {
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  outline-offset: 2px;
+}
+
+/* Header: mostly clear glass with a restrained warm-orange glow. */
+#sku-copier-panel .sku-copier-header {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  color: #282b31;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255, 126, 35, 0.15), transparent 58%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.70), rgba(255, 255, 255, 0.24));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.74);
+  cursor: move;
+  user-select: none;
+}
+
+#sku-copier-panel .sku-copier-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.12px;
+}
+
+#sku-copier-panel .sku-copier-icon {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(255, 132, 49, 0.20), rgba(255, 106, 0, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+#sku-copier-panel .sku-copier-platform {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 111, 20, 0.18);
+  border-radius: 999px;
+  color: #c75b10;
+  background: rgba(255, 126, 35, 0.10);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+#sku-copier-panel .sku-copier-platform-1688 {
+  color: #c45b11;
+  background: rgba(255, 125, 35, 0.11);
+}
+
+#sku-copier-panel .sku-copier-platform-pinduoduo {
+  color: #c64c3c;
+  border-color: rgba(229, 65, 50, 0.15);
+  background: rgba(229, 65, 50, 0.08);
+}
+
+#sku-copier-panel .sku-copier-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#sku-copier-panel .sku-copier-btn {
+  width: 25px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 8px;
+  color: #636b76;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 3px rgba(31, 41, 55, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  transition: color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+#sku-copier-panel .sku-copier-btn:hover {
+  color: #d85f08;
+  background: rgba(255, 255, 255, 0.90);
+  transform: translateY(-1px);
+}
+
+#sku-copier-panel .sku-copier-btn:active {
+  transform: scale(0.94);
+}
+
+/* Scroll belongs to the body, so long PDD URLs remain complete instead of being clipped. */
+#sku-copier-panel .sku-copier-body {
+  min-height: 0;
+  max-height: calc(82vh - 48px);
+  padding: 12px 13px 11px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(125, 136, 151, 0.32) transparent;
+}
+
+#sku-copier-panel .sku-copier-field {
+  margin: 0 0 10px;
+}
+
+#sku-copier-panel .sku-copier-field:last-of-type {
+  margin-bottom: 0;
+}
+
+#sku-copier-panel .sku-copier-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 5px 2px;
+  color: #737c89;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12px;
+}
+
+#sku-copier-panel .sku-copier-clear-btn {
+  padding: 1px 7px;
+  border: 1px solid rgba(118, 132, 151, 0.22);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #6b7480;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+#sku-copier-panel .sku-copier-clear-btn:hover {
+  color: #d85f08;
+  border-color: rgba(255, 111, 20, 0.42);
+}
+
+#sku-copier-panel .sku-copier-field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 9px 9px 11px;
+  border: 1px solid rgba(118, 132, 151, 0.10);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.74), 0 1px 2px rgba(31, 41, 55, 0.025);
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+#sku-copier-panel .sku-copier-field-row:hover {
+  border-color: rgba(255, 119, 31, 0.24);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 2px 6px rgba(31, 41, 55, 0.035);
+}
+
+#sku-copier-panel .sku-copier-field-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* 选中的多个规格全部展开显示，不截断；面板整体由 .sku-copier-body 滚动。 */
+  max-height: none;
+  overflow: visible;
+  color: #292e36;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  user-select: text;
+}
+
+#sku-copier-panel .sku-copier-field-value.empty {
+  color: #9ba2ad;
+  font-style: normal;
+}
+
+/* 商品链接在界面中保持单行；超长时横向滚动查看，复制内容仍是完整原始 URL。 */
+#sku-copier-panel .sku-copier-url-value {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  max-width: 100%;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-overflow: clip;
+  color: #4c5665;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 10.5px;
+  line-height: 1.62;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(125, 136, 151, 0.30) transparent;
+}
+
+#sku-copier-panel .sku-copier-copy-btn {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 111, 20, 0.28);
+  border-radius: 8px;
+  color: #d9620d;
+  background: rgba(255, 255, 255, 0.50);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+#sku-copier-panel .sku-copier-copy-btn:hover {
+  border-color: rgba(255, 111, 20, 0.48);
+  color: #c95100;
+  background: rgba(255, 128, 40, 0.11);
+}
+
+#sku-copier-panel .sku-copier-copy-btn:active {
+  transform: scale(0.96);
+}
+
+#sku-copier-panel .sku-copier-copy-btn.copied {
+  color: #177245;
+  border-color: rgba(33, 150, 83, 0.25);
+  background: rgba(45, 190, 105, 0.10);
+}
+
+#sku-copier-panel .sku-copier-hint {
+  padding: 4px 2px 0;
+  color: #89919d;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+#sku-copier-panel .sku-copier-url-hint {
+  color: #818b99;
+}
+
+/* Primary action: the most visually prominent element. */
+#sku-copier-panel .sku-copier-footer {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(119, 132, 151, 0.12);
+}
+
+#sku-copier-panel .sku-copier-copy-all-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 11px;
+  color: #fff;
+  background: linear-gradient(115deg, #ff7a1a 0%, #ff6908 54%, #f45b00 100%);
+  box-shadow: 0 5px 13px rgba(255, 106, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05px;
+  cursor: pointer;
+  transition: filter 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+#sku-copier-panel .sku-copier-copy-all-btn:hover {
+  filter: brightness(1.045) saturate(1.04);
+  box-shadow: 0 7px 17px rgba(255, 106, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+#sku-copier-panel .sku-copier-copy-all-btn:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 2px 7px rgba(255, 106, 0, 0.17);
+}
+
+#sku-copier-panel .sku-copier-debug-btn {
+  width: 100%;
+  margin-top: 7px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 7px;
+  color: #8b93a0;
+  background: transparent;
+  font-size: 10px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+#sku-copier-panel .sku-copier-debug-btn:hover {
+  color: #cf5d0a;
+  background: rgba(255, 128, 40, 0.06);
+}
+
+/* Minimized floating badge, also styled as a small glass capsule. */
+#sku-copier-badge {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 15px;
+  color: #c95408;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 241, 229, 0.72));
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 9px 24px rgba(26, 35, 52, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2147483646;
+  user-select: none;
+  transition: transform 170ms ease, box-shadow 170ms ease;
+}
+
+#sku-copier-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(26, 35, 52, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Glass toast notifications. */
+#sku-copier-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  max-width: min(80vw, 460px);
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 12px;
+  color: #2b3038;
+  background: rgba(250, 251, 253, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 10px 30px rgba(26, 35, 52, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-50%) translateY(-12px);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+#sku-copier-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#sku-copier-toast.sku-copier-toast-success {
+  color: #176b43;
+  border-color: rgba(40, 160, 95, 0.20);
+}
+
+#sku-copier-toast.sku-copier-toast-warning {
+  color: #9a5b08;
+  border-color: rgba(230, 160, 35, 0.22);
+}
+
+#sku-copier-toast.sku-copier-toast-error {
+  color: #b4232e;
+  border-color: rgba(220, 55, 65, 0.22);
+}
+
+#sku-copier-panel .sku-copier-body::-webkit-scrollbar,
+#sku-copier-panel .sku-copier-field-value::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+#sku-copier-panel .sku-copier-body::-webkit-scrollbar-track,
+#sku-copier-panel .sku-copier-field-value::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#sku-copier-panel .sku-copier-body::-webkit-scrollbar-thumb,
+#sku-copier-panel .sku-copier-field-value::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(125, 136, 151, 0.30);
+}
+
+#sku-copier-panel .sku-copier-body::-webkit-scrollbar-thumb:hover,
+#sku-copier-panel .sku-copier-field-value::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 136, 151, 0.48);
+}
+
+@media (max-width: 480px) {
+  #sku-copier-panel {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    right: 12px;
+    left: 12px !important;
+    top: 64px;
+    border-radius: 17px;
+  }
+
+  #sku-copier-panel .sku-copier-body {
+    padding: 10px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sku-copier-panel,
+  #sku-copier-panel *,
+  #sku-copier-badge,
+  #sku-copier-toast {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* V2.5 — liquid-glass / subtle sci-tech finish. UI-only overrides. */
+#sku-copier-panel {
+  background:
+    radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .22) 46%, transparent 72%),
+    radial-gradient(95% 70% at 100% 100%, rgba(110, 125, 255, .11), transparent 68%),
+    linear-gradient(145deg, rgba(255,255,255,.83), rgba(242,246,255,.72) 58%, rgba(255,255,255,.78));
+  border-color: rgba(255,255,255,.92);
+  box-shadow:
+    0 26px 70px rgba(30, 42, 70, .19),
+    0 7px 22px rgba(50, 67, 100, .08),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 0 0 1px rgba(255,255,255,.22);
+}
+#sku-copier-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .62;
+  background: linear-gradient(118deg, rgba(255,255,255,.68), transparent 28%, transparent 70%, rgba(255,255,255,.36));
+}
+#sku-copier-panel > * { position: relative; z-index: 1; }
+#sku-copier-panel .sku-copier-header {
+  background:
+    radial-gradient(ellipse at 5% -10%, rgba(255,137,52,.20), transparent 54%),
+    radial-gradient(ellipse at 100% 0%, rgba(112,132,255,.12), transparent 52%),
+    linear-gradient(120deg, rgba(255,255,255,.72), rgba(255,255,255,.30));
+  border-bottom-color: rgba(255,255,255,.82);
+}
+#sku-copier-panel .sku-copier-title { letter-spacing: -.28px; }
+#sku-copier-panel .sku-copier-icon {
+  position: relative;
+  overflow: hidden;
+  width: 27px;
+  height: 27px;
+  flex-basis: 27px;
+  color: #fff;
+  background: linear-gradient(145deg, #ffb04d 0%, #ff741b 45%, #625fff 100%);
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: 0 3px 10px rgba(255,111,22,.20), inset 0 1px 0 rgba(255,255,255,.60);
+}
+#sku-copier-panel .sku-copier-icon::after {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  transform: rotate(28deg) translateX(-65%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.56), transparent);
+  animation: skuCopierIconSheen 5s ease-in-out infinite;
+}
+#sku-copier-panel .sku-copier-icon-glyph {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 5px rgba(50,42,95,.25);
+}
+#sku-copier-panel .sku-copier-field-row {
+  background: linear-gradient(135deg, rgba(255,255,255,.70), rgba(255,255,255,.42));
+  border-color: rgba(255,255,255,.82);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 3px 9px rgba(37,52,82,.025);
+}
+#sku-copier-panel .sku-copier-field-row:hover {
+  border-color: rgba(255,133,47,.38);
+  background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,246,239,.63));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 5px 14px rgba(43,55,80,.055);
+}
+#sku-copier-panel .sku-copier-copy-btn {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255,122,39,.30);
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(255,249,244,.56));
+  box-shadow: 0 2px 7px rgba(255,114,24,.045), inset 0 1px 0 rgba(255,255,255,.96);
+}
+#sku-copier-panel .sku-copier-copy-btn::after,
+#sku-copier-panel .sku-copier-copy-all-btn::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.3);
+  pointer-events: none;
+}
+#sku-copier-panel .sku-copier-copy-btn:active::after,
+#sku-copier-panel .sku-copier-copy-all-btn:active::after {
+  animation: skuCopierRipple .52s ease-out;
+}
+#sku-copier-panel .sku-copier-copy-btn.copied {
+  animation: skuCopierCopied .52s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 0 0 3px rgba(42,191,117,.08), 0 4px 12px rgba(42,191,117,.10), inset 0 1px 0 rgba(255,255,255,.9);
+}
+#sku-copier-panel .sku-copier-copy-all-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #ff9636 0%, #ff7118 43%, #ff6506 72%, #ff7f21 100%);
+  border-color: rgba(255,255,255,.70);
+  box-shadow: 0 7px 18px rgba(255,104,10,.24), 0 2px 5px rgba(255,104,10,.12), inset 0 1px 0 rgba(255,255,255,.48);
+}
+#sku-copier-panel .sku-copier-copy-all-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -65%;
+  width: 42%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent);
+  pointer-events: none;
+}
+#sku-copier-panel .sku-copier-copy-all-btn:hover::before {
+  animation: skuCopierButtonSheen .85s ease-out;
+}
+#sku-copier-panel .sku-copier-copy-all-btn:active {
+  transform: translateY(1px) scale(.985);
+  box-shadow: 0 2px 8px rgba(255,104,10,.22), inset 0 1px 2px rgba(154,57,0,.12);
+}
+#sku-copier-badge {
+  color: #fff;
+  background: linear-gradient(145deg, rgba(255,174,75,.94), rgba(255,105,18,.94) 54%, rgba(96,94,255,.92));
+  border-color: rgba(255,255,255,.88);
+  box-shadow: 0 10px 28px rgba(56,52,112,.22), inset 0 1px 0 rgba(255,255,255,.75);
+}
+#sku-copier-badge .sku-copier-badge-glyph { font-size: 23px; font-weight: 800; text-shadow: 0 1px 8px rgba(40,34,92,.25); }
+#sku-copier-toast {
+  background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(246,249,255,.84));
+  box-shadow: 0 16px 40px rgba(27,39,67,.18), inset 0 1px 0 rgba(255,255,255,.98);
+}
+@keyframes skuCopierRipple {
+  0% { width: 12px; height: 12px; opacity: .75; transform: translate(-50%,-50%) scale(.35); }
+  100% { width: 150px; height: 150px; opacity: 0; transform: translate(-50%,-50%) scale(1); }
+}
+@keyframes skuCopierCopied {
+  0% { transform: scale(.94); }
+  55% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+@keyframes skuCopierButtonSheen {
+  from { left: -65%; }
+  to { left: 135%; }
+}
+@keyframes skuCopierIconSheen {
+  0%, 68%, 100% { transform: rotate(28deg) translateX(-65%); }
+  82% { transform: rotate(28deg) translateX(65%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sku-copier-panel .sku-copier-icon::after,
+  #sku-copier-panel .sku-copier-copy-btn.copied,
+  #sku-copier-panel .sku-copier-copy-all-btn:hover::before { animation: none !important; }
+}

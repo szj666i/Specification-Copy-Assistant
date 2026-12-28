@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "货源规格复制助手",
+  "version": "1.0.0",
+  "description": "货源规格复制助手：在 1688 / 拼多多商品详情页提取已选 SKU 名称（含数量）、供应商名称与商品网址，支持一键复制到 Excel。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "货源规格复制助手",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mobile.yangkeduo.com/goods.html*",
+        "https://detail.1688.com/offer/*"
+      ],
+      "js": [
+        "extractor1688.js",
+        "extractor.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://detail.1688.com/offer/*"
+      ],
+      "js": [
+        "page-probe.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "clipboardWrite",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://mobile.yangkeduo.com/*",
+    "https://detail.1688.com/*"
+  ]
+}
